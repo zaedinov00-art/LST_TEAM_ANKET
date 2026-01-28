@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Команда LST</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #000;
+            color: #fff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Главный экран с LST */
+        .hero-section {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, #000 0%, #222 100%);
+            overflow: hidden;
+        }
+
+        .hero-content {
+            width: 100%;
+            text-align: center;
+            z-index: 2;
+        }
+
+        .main-logo {
+            font-size: 28vw;
+            font-weight: 900;
+            color: #32CD32;
+            text-transform: uppercase;
+            text-shadow: 0 0 30px rgba(50, 205, 50, 0.5);
+            letter-spacing: 0;
+            line-height: 0.9;
+            margin: 0;
+            padding: 0 5%;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #32CD32;
+            font-size: 28px;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+            z-index: 3;
+        }
+
+        /* Основной контент */
+        .content-section {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 100px 20px;
+        }
+
+        .section-title {
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 80px;
+            color: #32CD32;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 3px;
+            background: #32CD32;
+        }
+
+        /* Состав */
+        .roster-section {
+            margin-bottom: 150px;
+        }
+
+        .roster-info {
+            background: rgba(50, 205, 50, 0.1);
+            border-radius: 15px;
+            padding: 60px;
+            text-align: center;
+            border: 1px solid rgba(50, 205, 50, 0.2);
+            margin-top: 60px;
+            font-size: 20px;
+            color: rgba(255, 255, 255, 0.9);
+            line-height: 1.8;
+        }
+
+        /* Команда - все карточки в одну строку без ползунка */
+        .team-grid {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 60px;
+            flex-wrap: wrap;
+        }
+
+        .team-member {
+            flex: 0 0 220px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(50, 205, 50, 0.1);
+        }
+
+        .team-member:hover {
+            transform: translateY(-10px);
+            border-color: #32CD32;
+            box-shadow: 0 15px 30px rgba(50, 205, 50, 0.1);
+        }
+
+        .member-photo {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #333 0%, #555 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 50px;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        .member-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .member-name {
+            font-size: 18px;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+
+        .member-role {
+            color: #32CD32;
+            font-size: 14px;
+            margin-bottom: 15px;
+        }
+
+        .view-button {
+            display: inline-block;
+            background: #32CD32;
+            color: #000;
+            padding: 6px 20px;
+            border-radius: 20px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 12px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-family: inherit;
+        }
+
+        .view-button:hover {
+            background: #fff;
+            transform: scale(1.05);
+        }
+
+        /* Специальная кнопка для LST */
+        .lst-button {
+            background: linear-gradient(45deg, #32CD32, #228B22);
+            font-weight: 700;
+            padding: 8px 25px;
+            font-size: 13px;
+            box-shadow: 0 4px 15px rgba(50, 205, 50, 0.3);
+        }
+
+        /* Достижения */
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .achievement-item {
+            background: rgba(50, 205, 50, 0.1);
+            border-radius: 10px;
+            padding: 30px;
+            text-align: center;
+            border: 1px solid rgba(50, 205, 50, 0.2);
+            min-height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .achievement-placeholder {
+            color: rgba(255, 255, 255, 0.5);
+            font-size: 18px;
+        }
+
+        /* Сотрудничество */
+        .cooperation-section {
+            margin-top: 150px;
+        }
+
+        .contact-info {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .contact-item {
+            background: rgba(50, 205, 50, 0.1);
+            border-radius: 15px;
+            padding: 40px 30px;
+            text-align: center;
+            border: 1px solid rgba(50, 205, 50, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+            border-color: #32CD32;
+            box-shadow: 0 10px 25px rgba(50, 205, 50, 0.2);
+        }
+
+        .contact-icon {
+            font-size: 40px;
+            color: #32CD32;
+            margin-bottom: 20px;
+        }
+
+        .contact-title {
+            font-size: 22px;
+            color: #fff;
+            margin-bottom: 15px;
+        }
+
+        .contact-details {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 18px;
+            word-break: break-all;
+        }
+
+        /* Футер */
+        .footer {
+            background: #111;
+            padding: 50px 20px;
+            text-align: center;
+            margin-top: 150px;
+        }
+
+        .footer-logo {
+            font-size: 40px;
+            color: #32CD32;
+            font-weight: 900;
+            margin-bottom: 20px;
+        }
+
+        .footer-text {
+            color: #888;
+            font-size: 14px;
+        }
+
+        /* Анимации */
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0) translateX(-50%);
+            }
+            40% {
+                transform: translateY(-10px) translateX(-50%);
+            }
+            60% {
+                transform: translateY(-5px) translateX(-50%);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.6s ease forwards;
+        }
+
+        /* Адаптивность */
+        @media (max-width: 1200px) {
+            .team-grid {
+                gap: 20px;
+            }
+            
+            .team-member {
+                flex: 0 0 200px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .team-member {
+                flex: 0 0 180px;
+            }
+            
+            .member-photo {
+                height: 170px;
+            }
+            
+            .roster-info {
+                padding: 40px;
+                font-size: 18px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-logo {
+                font-size: 35vw;
+                padding: 0 10px;
+            }
+            
+            .section-title {
+                font-size: 36px;
+                margin-bottom: 50px;
+            }
+            
+            .team-grid {
+                gap: 15px;
+            }
+            
+            .team-member {
+                flex: 0 0 160px;
+            }
+            
+            .member-photo {
+                height: 150px;
+                font-size: 40px;
+            }
+            
+            .roster-info {
+                padding: 30px;
+                font-size: 16px;
+            }
+            
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .main-logo {
+                font-size: 40vw;
+            }
+            
+            .section-title {
+                font-size: 28px;
+            }
+            
+            .team-grid {
+                justify-content: space-around;
+            }
+            
+            .team-member {
+                flex: 0 0 140px;
+            }
+            
+            .member-photo {
+                height: 130px;
+                font-size: 35px;
+            }
+            
+            .member-name {
+                font-size: 16px;
+            }
+            
+            .roster-info {
+                padding: 20px;
+                font-size: 15px;
+            }
+            
+            .contact-details {
+                font-size: 16px;
+            }
+        }
+
+        /* Для очень широких экранов */
+        @media (min-width: 1600px) {
+            .main-logo {
+                font-size: 450px;
+            }
+            
+            .team-grid {
+                gap: 40px;
+            }
+            
+            .team-member {
+                flex: 0 0 250px;
+            }
+            
+            .member-photo {
+                height: 250px;
+                font-size: 60px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Главный экран -->
+    <section class="hero-section">
+        <div class="hero-content">
+            <div class="main-logo">LST</div>
+        </div>
+        <div class="scroll-indicator" onclick="scrollToContent()">
+            <i class="fas fa-chevron-down"></i>
+        </div>
+    </section>
+
+    <!-- Основной контент -->
+    <main class="content-section">
+        <!-- Состав -->
+        <section id="roster" class="roster-section">
+            <h2 class="section-title">О команде LST</h2>
+            <div class="roster-info animate">
+                Наша команда LST основана в начале 2026 года!
+                Состав играет в CS2, Valorant. Команда находится на среднем уровне игры, и продолжает развиваться! Играя команда анализирует свои ошибки и старается избегать их, так же проходят тренировки команды для сплочённости команды.
+                Так же наша команда находится в активном поиске 5-ого игрока в команду.
+            </div>
+        </section>
+
+        <!-- О команде -->
+        <section id="team">
+            <h2 class="section-title">Наш составе</h2>
+            <div class="team-grid">
+                <!-- Игрок 1 - LST -->
+                <div class="team-member animate" style="animation-delay: 0.1s">
+                    <div class="member-photo" id="lst-photo">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">LST</h3>
+                        <div class="member-role">IGL</div>
+                        <a href="player_lst.html" class="view-button lst-button">
+                            Подробнее
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Игрок 2 - VAMOVA -->
+                <div class="team-member animate" style="animation-delay: 0.2s">
+                    <div class="member-photo" id="vamova-photo">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">VAMOVA</h3>
+                        <div class="member-role">Роль в команде</div>
+                        <button class="view-button" onclick="showPlayerInfo('VAMOVA')">
+                            Подробнее
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Игрок 3 - LOLFFORTNET -->
+                <div class="team-member animate" style="animation-delay: 0.3s">
+                    <div class="member-photo" id="lolffortnet-photo">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">LOLFFORTNET</h3>
+                        <div class="member-role">Роль в команде</div>
+                        <button class="view-button" onclick="showPlayerInfo('LOLFFORTNET')">
+                            Подробнее
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Игрок 4 - sselo -->
+                <div class="team-member animate" style="animation-delay: 0.4s">
+                    <div class="member-photo" id="sselo-photo">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">sselo</h3>
+                        <div class="member-role">Роль в команде</div>
+                        <button class="view-button" onclick="showPlayerInfo('sselo')">
+                            Подробнее
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Игрок 5 - Свободный слот -->
+                <div class="team-member animate" style="animation-delay: 0.5s">
+                    <div class="member-photo" id="unknown-photo">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="member-info">
+                        <h3 class="member-name">?</h3>
+                        <div class="member-role">?</div>
+                        <button class="view-button" onclick="showPlayerInfo('Свободный слот')">
+                            Подробнее
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Достижения -->
+        <section id="achievements" style="margin-top: 150px;">
+            <h2 class="section-title">ДОСТИЖЕНИЯ</h2>
+            <div class="achievements-grid">
+                <div class="achievement-item animate" style="animation-delay: 0.1s">
+                    <div class="achievement-placeholder">
+                        Информация о достижениях
+                    </div>
+                </div>
+                <div class="achievement-item animate" style="animation-delay: 0.2s">
+                    <div class="achievement-placeholder">
+                        Информация о достижениях
+                    </div>
+                </div>
+                <div class="achievement-item animate" style="animation-delay: 0.3s">
+                    <div class="achievement-placeholder">
+                        Информация о достижениях
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Для сотрудничества -->
+        <section id="cooperation" class="cooperation-section">
+            <h2 class="section-title">ДЛЯ СОТРУДНИЧЕСТВА</h2>
+            <div class="contact-info">
+                <div class="contact-item animate" style="animation-delay: 0.1s">
+                    <div class="contact-icon">
+                        <i class="fas fa-envelope"></i>
+                    </div>
+                    <h3 class="contact-title">Почта</h3>
+                    <div class="contact-details">
+                        laster_fn@mail.ru
+                    </div>
+                </div>
+
+                <div class="contact-item animate" style="animation-delay: 0.2s">
+                    <div class="contact-icon">
+                        <i class="fab fa-discord"></i>
+                    </div>
+                    <h3 class="contact-title">Дискорд</h3>
+                    <div class="contact-details">
+                        lastik1337
+                    </div>
+                </div>
+
+                <div class="contact-item animate" style="animation-delay: 0.3s">
+                    <div class="contact-icon">
+                        <i class="fab fa-telegram"></i>
+                    </div>
+                    <h3 class="contact-title">Телеграм</h3>
+                    <div class="contact-details">
+                        LastikTw
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Футер -->
+    <footer class="footer">
+        <div class="footer-logo">LST</div>
+        <p class="footer-text">© 2026 Команда LST. Все права защищены.</p>
+    </footer>
+
+    <script>
+        // Плавная прокрутка к контенту
+        function scrollToContent() {
+            document.querySelector('#roster').scrollIntoView({
+                behavior: 'smooth'
+            });
+        }
+
+        // Анимация при скролле
+        window.addEventListener('scroll', function() {
+            const elements = document.querySelectorAll('.animate');
+            elements.forEach(element => {
+                const position = element.getBoundingClientRect();
+                
+                // Если элемент виден на экране
+                if(position.top < window.innerHeight - 100) {
+                    element.style.opacity = '1';
+                    element.style.transform = 'translateY(0)';
+                }
+            });
+        });
+
+        // Функция для показа информации об игроке
+        function showPlayerInfo(playerName) {
+            if (playerName === 'LST') {
+                // Для LST переход уже настроен через ссылку
+                return;
+            }
+            
+            const messages = {
+                'VAMOVA': 'Страница игрока VAMOVA в разработке',
+                'LOLFFORTNET': 'Страница игрока LOLFFORTNET в разработке',
+                'sselo': 'Страница игрока sselo в разработке',
+                'Свободный слот': 'Это свободный слот для нового игрока'
+            };
+            
+            alert(messages[playerName] || 'Информация об игроке скоро появится');
+        }
+
+        // Функция для загрузки фотографий
+        function loadPlayerPhotos() {
+            // Массив с именами файлов фотографий (соответствуют никнеймам)
+            const playerPhotos = {
+                'lst': 'lst.jpg',
+                'vamova': 'vamova.jpg', 
+                'lolffortnet': 'lolffortnet.jpg',
+                'sselo': 'sselo.jpg',
+                'unknown': 'unknown.jpg'
+            };
+
+            // Путь к папке с фотографиями
+            const photosPath = 'photos/'; // Измените этот путь на свой
+            
+            // Загружаем фотографии для каждого игрока
+            Object.keys(playerPhotos).forEach(player => {
+                const photoElement = document.getElementById(`${player}-photo`);
+                if (photoElement) {
+                    const photoUrl = photosPath + playerPhotos[player];
+                    
+                    // Проверяем, существует ли файл
+                    const img = new Image();
+                    img.onload = function() {
+                        // Фото найдено, заменяем иконку на фото
+                        photoElement.style.backgroundImage = `url('${photoUrl}')`;
+                        photoElement.innerHTML = ''; // Убираем иконку
+                    };
+                    img.onerror = function() {
+                        // Фото не найдено, оставляем иконку
+                        console.log(`Фото для ${player} не найдено: ${photoUrl}`);
+                    };
+                    img.src = photoUrl;
+                }
+            });
+        }
+
+        // Инициализация анимации и загрузка фотографий
+        document.addEventListener('DOMContentLoaded', function() {
+            const elements = document.querySelectorAll('.animate');
+            elements.forEach(element => {
+                element.style.opacity = '0';
+                element.style.transform = 'translateY(30px)';
+                element.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            });
+            
+            // Загружаем фотографии игроков
+            loadPlayerPhotos();
+            
+            // Плавная прокрутка по клику на индикатор
+            document.querySelector('.scroll-indicator').addEventListener('click', scrollToContent);
+        });
+
+        // Инструкция по добавлению фотографий
+        console.log(`
+        =========================================
+        ИНСТРУКЦИЯ:
+        =========================================
+        
+        Кнопка "Подробнее" для игрока LST теперь ссылается на player_lst.html
+        
+        Для перехода на страницу игрока LST нужно:
+        1. Создать файл player_lst.html в той же папке
+        2. Скопировать туда код страницы игрока
+        
+        Остальные игроки показывают alert при клике на кнопку
+        
+        =========================================
+        `);
+    </script>
+</body>
+</html>
